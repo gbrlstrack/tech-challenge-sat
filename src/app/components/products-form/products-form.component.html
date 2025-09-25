@@ -1,0 +1,37 @@
+<div class="form-container">
+  <h2>Novo Produto</h2>
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+
+    <div class="form-field">
+      <label for="name">Nome do Produto</label>
+      <input id="name" type="text" formControlName="name">
+      <div *ngIf="name?.invalid && (name?.dirty || name?.touched)" class="error-message">
+        <small *ngIf="name?.errors?.['required']">O nome é obrigatório.</small>
+        <small *ngIf="name?.errors?.['minlength']">O nome deve ter no mínimo 3 caracteres.</small>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="description">Descrição</label>
+      <textarea  id="description" formControlName="description"></textarea>
+      <div *ngIf="description?.invalid && (description?.dirty || description?.touched)" class="error-message">
+        <small *ngIf="description?.errors?.['required']">A descrição é obrigatória.</small>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="price">Preço</label>
+      <input id="price" type="number" formControlName="price">
+      <div *ngIf="price?.invalid && (price?.dirty || price?.touched)" class="error-message">
+        <small *ngIf="price?.errors?.['required']">O preço é obrigatório.</small>
+        <small *ngIf="price?.errors?.['min']">O preço deve ser maior que zero.</small>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="productForm.invalid">Salvar Produto</button>
+    </div>
+
+  </form>
+</div>
+
