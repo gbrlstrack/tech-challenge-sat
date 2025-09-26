@@ -6,7 +6,8 @@ import { ProductsFormComponent } from './components/products-form/products-form.
 const routes: Routes = [
   { path: '', redirectTo: '/products', pathMatch: 'full' },
   { path: 'products', component: ProductsListComponent },
-  { path: 'products/new', component: ProductsFormComponent }
+  { path: 'products/new', component: ProductsFormComponent },
+  { path: 'products/edit/:id', component: ProductsFormComponent }
 ];
 
 @NgModule({

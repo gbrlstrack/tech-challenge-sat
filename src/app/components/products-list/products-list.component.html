@@ -1,1 +1,38 @@
-<p>products-list works!</p>
+<div class="container">
+  <div class="header">
+    <h2>Lista de Produtos</h2>
+    <a routerLink="/products/new" class="btn-new-product">Adicionar Produto</a>
+  </div>
+
+  <div *ngIf="products$ | async as products; else loadingOrError">
+    <div *ngIf="products.length === 0; else productTable" class="alert-info">
+      Nenhum produto encontrado. Clique em "Novo Produto" para adicionar um.
+    </div>
+    <ng-template #productTable>
+      <table class="product-table">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th>Preço</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let product of products">
+            <td>{{ product.name }}</td>
+            <td>{{ product.description }}</td>
+            <td>{{ product.price | currency:'BRL' }}</td>
+            <td class="actions">
+              <a [routerLink]="['/products/edit', product.id]" class="btn btn-edit">Editar</a>
+              <button (click)="onDelete(product.id!)" class="btn btn-delete">Excluir</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </ng-template>
+  </div>
+<ng-template #loadingOrError>
+    <p>Carregando produtos...</p>
+  </ng-template>
+</div>

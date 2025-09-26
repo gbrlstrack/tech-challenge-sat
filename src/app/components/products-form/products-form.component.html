@@ -1,5 +1,5 @@
 <div class="form-container">
-  <h2>Novo Produto</h2>
+  <h2>{{ isEditMode ? 'Editar Produto' : 'Novo Produto' }}</h2>
   <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
 
     <div class="form-field">
@@ -21,7 +21,7 @@
 
     <div class="form-field">
       <label for="price">Preço</label>
-      <input id="price" type="number" formControlName="price">
+      <input id="price" type="text" formControlName="price" appCurrencyMask placeholder="R$ 0,00">
       <div *ngIf="price?.invalid && (price?.dirty || price?.touched)" class="error-message">
         <small *ngIf="price?.errors?.['required']">O preço é obrigatório.</small>
         <small *ngIf="price?.errors?.['min']">O preço deve ser maior que zero.</small>
@@ -29,9 +29,11 @@
     </div>
 
     <div class="form-actions">
-      <button type="submit" [disabled]="productForm.invalid">Salvar Produto</button>
+      <button type="button" class="btn-cancel" (click)="router.navigate(['/products'])">Cancelar</button>
+      <button type="submit" [disabled]="productForm.invalid">
+        {{ isEditMode ? 'Atualizar' : 'Salvar' }}
+      </button>
     </div>
 
   </form>
 </div>
-
